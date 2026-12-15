@@ -73,7 +73,9 @@ describe('backup, restore, and reliability', () => {
     const backups = configuredBackups();
     expect(backups.history()).toHaveLength(0);
     backups.startAutomatic();
-    await new Promise((resolve) => setTimeout(resolve, 50));
+    await expect
+      .poll(() => backups.history().length, { timeout: 5_000, interval: 50 })
+      .toBe(1);
     backups.stopAutomatic();
     expect(backups.history()).toHaveLength(1);
     expect(backups.history()[0]).toMatchObject({
