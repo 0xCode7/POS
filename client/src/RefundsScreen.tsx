@@ -243,11 +243,11 @@ export function RefundsScreen({
                 ))}
               </div>
               <label>
-                سبب المرتجع
+                سبب المرتجع (اختياري)
                 <textarea
                   value={reason}
                   onChange={(e) => setReason(e.target.value)}
-                  placeholder="اكتب سبب المرتجع بوضوح"
+                  placeholder="يمكنك إضافة سبب أو ترك الخانة فارغة"
                 />
               </label>
               <div className="finance-total">
@@ -255,7 +255,7 @@ export function RefundsScreen({
                 <strong className="money-value">{money(total)}</strong>
               </div>
               <button
-                disabled={busy || total === 0 || reason.trim().length < 3}
+                disabled={busy || total === 0}
                 onClick={() => void submit()}
               >
                 {busy ? 'جارٍ التسجيل…' : 'تأكيد وصرف المرتجع'}
@@ -291,7 +291,7 @@ export function RefundsScreen({
                       <td dir="ltr">{r.refundNumber}</td>
                       <td dir="ltr">{r.orderNumber}</td>
                       <td>{r.cashierName}</td>
-                      <td>{r.reason}</td>
+                      <td>{r.reason || 'بدون سبب'}</td>
                       <td>{dateTime.format(new Date(r.createdAt))}</td>
                       <td>
                         <strong>{money(r.amountMinor)}</strong>

@@ -91,10 +91,11 @@ describe('refunds and income drawers', () => {
         { orderItemId: itemId, quantity: 2 },
       ]),
     ).toThrowError(FinanceError);
-    const second = service.create(orderId, userId, 'الكمية الأخيرة', [
+    const second = service.create(orderId, userId, '', [
       { orderItemId: itemId, quantity: 1 },
     ]);
     expect(second.refundNumber).toBe('RET-000002');
+    expect(second.reason).toBe('');
     expect(service.list()).toHaveLength(2);
   });
 

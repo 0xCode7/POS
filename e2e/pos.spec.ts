@@ -201,7 +201,7 @@ test('complete admin and cashier POS workflow in real Chromium', async ({
     '(شاي بالنعناع)',
   );
   await page.getByLabel('كمية مرتجع شاي بالنعناع').fill('1');
-  await page.getByLabel('سبب المرتجع').fill('طلب العميل استبدال المنتج');
+  await expect(page.getByLabel('سبب المرتجع (اختياري)')).toHaveValue('');
   await page
     .locator('.view-panel:not([hidden])')
     .evaluate((element) => (element.scrollTop = 0));

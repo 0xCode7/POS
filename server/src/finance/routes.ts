@@ -6,7 +6,7 @@ import { FinanceError, IncomeService, RefundService } from './service.js';
 const uuid = z.uuid();
 const refundInput = z.strictObject({
   orderId: uuid,
-  reason: z.string().trim().min(3).max(500),
+  reason: z.string().trim().max(500).optional().default(''),
   items: z
     .array(
       z.strictObject({
