@@ -191,6 +191,7 @@ test('complete admin and cashier POS workflow in real Chromium', async ({
   await page.getByRole('button', { name: 'إغلاق' }).click();
 
   await page.getByRole('button', { name: 'المرتجعات' }).click();
+  await page.setViewportSize({ width: 1440, height: 900 });
   await expect(
     page.getByRole('heading', { name: 'المرتجعات', exact: true }),
   ).toBeVisible();
@@ -198,6 +199,10 @@ test('complete admin and cashier POS workflow in real Chromium', async ({
   await page.locator('.finance-list > button').first().click();
   await page.getByLabel('كمية مرتجع شاي بالنعناع').fill('1');
   await page.getByLabel('سبب المرتجع').fill('طلب العميل استبدال المنتج');
+  await page
+    .locator('.view-panel:not([hidden])')
+    .evaluate((element) => (element.scrollTop = 0));
+  await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({
     path: 'docs/screenshots/refunds-feature.png',
     fullPage: false,
@@ -217,6 +222,10 @@ test('complete admin and cashier POS workflow in real Chromium', async ({
   await page.getByLabel('المبلغ (ج.م)').fill('350');
   await page.getByRole('button', { name: 'إضافة المعاملة' }).click();
   await expect(page.getByText('تحصيل طلبات اليوم')).toBeVisible();
+  await page
+    .locator('.view-panel:not([hidden])')
+    .evaluate((element) => (element.scrollTop = 0));
+  await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({
     path: 'docs/screenshots/income-drawers-feature.png',
     fullPage: false,

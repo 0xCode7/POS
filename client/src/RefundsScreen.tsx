@@ -32,10 +32,11 @@ type Refund = {
   createdAt: number;
   cashierName: string;
 };
-const money = (minor: number) =>
-  new Intl.NumberFormat('ar-EG', { style: 'currency', currency: 'EGP' }).format(
-    minor / 100,
-  );
+const number = new Intl.NumberFormat('ar-EG', {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+const money = (minor: number) => `${number.format(minor / 100)} ج.م`;
 const dateTime = new Intl.DateTimeFormat('ar-EG', {
   dateStyle: 'medium',
   timeStyle: 'short',
@@ -173,7 +174,7 @@ export function RefundsScreen({
                     </small>
                   </span>
                   <span>
-                    <strong>
+                    <strong className="money-value">
                       {money(order.totalMinor - order.refundedMinor)}
                     </strong>
                     <small>متاح للرد</small>
@@ -206,8 +207,10 @@ export function RefundsScreen({
                     <span>
                       <b>{item.name}</b>
                       <small>
-                        {money(item.unitPriceMinor)} · متاح{' '}
-                        {item.refundableQuantity}
+                        <span className="money-value">
+                          {money(item.unitPriceMinor)}
+                        </span>{' '}
+                        · متاح {item.refundableQuantity}
                       </small>
                     </span>
                     <input
@@ -243,7 +246,7 @@ export function RefundsScreen({
               </label>
               <div className="finance-total">
                 <span>قيمة المرتجع</span>
-                <strong>{money(total)}</strong>
+                <strong className="money-value">{money(total)}</strong>
               </div>
               <button
                 disabled={busy || total === 0 || reason.trim().length < 3}

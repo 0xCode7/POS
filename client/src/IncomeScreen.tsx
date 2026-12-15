@@ -16,10 +16,11 @@ type Transaction = {
   notes: string | null;
   createdByName: string;
 };
-const money = (minor: number) =>
-  new Intl.NumberFormat('ar-EG', { style: 'currency', currency: 'EGP' }).format(
-    minor / 100,
-  );
+const number = new Intl.NumberFormat('ar-EG', {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+const money = (minor: number) => `${number.format(minor / 100)} ج.م`;
 const today = () =>
   new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Africa/Cairo',
@@ -183,7 +184,9 @@ export function IncomeScreen({
                     {drawer.description || `${drawer.transactionCount} معاملة`}
                   </small>
                 </span>
-                <strong>{money(drawer.totalMinor)}</strong>
+                <strong className="money-value">
+                  {money(drawer.totalMinor)}
+                </strong>
               </button>
             ))}
           </div>
@@ -201,7 +204,9 @@ export function IncomeScreen({
                   <small>الدرج الحالي</small>
                   <h2>{selected.name}</h2>
                 </div>
-                <strong>{money(selected.totalMinor)}</strong>
+                <strong className="money-value">
+                  {money(selected.totalMinor)}
+                </strong>
               </div>
               <div className="transaction-form">
                 <label>
@@ -262,7 +267,9 @@ export function IncomeScreen({
                         {t.notes && <small>{t.notes}</small>}
                       </span>
                       <span>
-                        <strong>{money(t.amountMinor)}</strong>
+                        <strong className="money-value">
+                          {money(t.amountMinor)}
+                        </strong>
                         <button
                           className="text-danger"
                           onClick={() => void remove(t.id)}

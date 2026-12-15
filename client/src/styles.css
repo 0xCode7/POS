@@ -400,7 +400,8 @@ h3 {
 }
 
 .finance-search {
-  margin-bottom: 1rem;
+  margin-bottom: 18px;
+  padding: 18px 20px;
 }
 .finance-search label {
   display: grid;
@@ -409,9 +410,18 @@ h3 {
 }
 .finance-layout {
   display: grid;
-  grid-template-columns: minmax(300px, 0.85fr) minmax(390px, 1.15fr);
-  gap: 1rem;
+  grid-template-columns: minmax(320px, 0.9fr) minmax(420px, 1.1fr);
+  gap: 18px;
   align-items: start;
+}
+.finance-layout > .panel,
+.refund-history {
+  min-width: 0;
+  padding: clamp(18px, 2vw, 24px);
+  overflow: hidden;
+}
+.finance-layout > .panel {
+  min-height: 290px;
 }
 .finance-list {
   display: grid;
@@ -425,7 +435,7 @@ h3 {
   align-items: center;
   gap: 1rem;
   text-align: right;
-  padding: 0.9rem 1rem;
+  padding: 14px 16px;
   color: inherit;
   background: #fff;
   border: 1px solid var(--line);
@@ -439,6 +449,7 @@ h3 {
 .finance-list span {
   display: grid;
   gap: 0.2rem;
+  min-width: 0;
 }
 .finance-list small {
   color: var(--muted);
@@ -453,7 +464,7 @@ h3 {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.75rem;
+  padding: 13px 14px;
   border: 1px solid var(--line);
   border-radius: 10px;
 }
@@ -462,7 +473,9 @@ h3 {
   gap: 0.2rem;
 }
 .refund-lines input {
-  width: 80px;
+  width: 76px;
+  flex: 0 0 76px;
+  text-align: center;
 }
 .refund-lines .disabled {
   opacity: 0.55;
@@ -473,8 +486,12 @@ h3 {
   gap: 0.4rem;
 }
 .refund-editor textarea {
-  min-height: 80px;
+  min-height: 92px;
   resize: vertical;
+}
+.refund-editor > button {
+  width: 100%;
+  margin-top: 2px;
 }
 .finance-total {
   display: flex;
@@ -486,6 +503,11 @@ h3 {
 .finance-total strong {
   font-size: 1.45rem;
   color: var(--gold-deep);
+}
+.money-value {
+  direction: rtl;
+  unicode-bidi: isolate;
+  white-space: nowrap;
 }
 .refund-history {
   margin-top: 1rem;
@@ -506,14 +528,18 @@ h3 {
 }
 .drawer-create {
   display: grid;
-  gap: 0.6rem;
-  margin: 1rem 0;
+  gap: 10px;
+  margin: 18px 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--canvas);
 }
 .transaction-form {
   display: grid;
   gap: 0.75rem;
-  padding: 1rem;
-  margin: 1rem 0;
+  padding: 16px;
+  margin: 18px 0;
   background: var(--cream);
   border-radius: 12px;
 }
@@ -531,7 +557,7 @@ h3 {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.8rem;
+  padding: 13px 14px;
   border: 1px solid var(--line);
   border-radius: 10px;
 }
@@ -555,6 +581,15 @@ h3 {
   }
 }
 @media (max-width: 520px) {
+  .finance-layout > .panel,
+  .refund-history,
+  .finance-search {
+    padding: 16px;
+  }
+  .finance-list > button,
+  .transaction-list article {
+    align-items: flex-start;
+  }
   .transaction-form > div {
     grid-template-columns: 1fr;
   }
