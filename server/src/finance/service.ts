@@ -22,6 +22,9 @@ export class RefundService {
         `SELECT o.id, o.order_number AS orderNumber, o.total_minor AS totalMinor,
               p.created_at AS paidAt, r.receipt_number AS receiptNumber,
               u.display_name AS cashierName,
+              COALESCE((SELECT GROUP_CONCAT(name, '، ') FROM
+                (SELECT DISTINCT item_name_snapshot AS name FROM order_items
+                  WHERE order_id=o.id ORDER BY created_at)), '') AS itemNames,
               COALESCE((SELECT SUM(amount_minor) FROM refunds WHERE order_id=o.id),0) AS refundedMinor
          FROM orders o JOIN payments p ON p.order_id=o.id
          JOIN receipts r ON r.order_id=o.id JOIN users u ON u.id=p.processed_by_user_id

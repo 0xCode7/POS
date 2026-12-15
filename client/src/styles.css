@@ -441,9 +441,12 @@ h3 {
   border: 1px solid var(--line);
   border-radius: 12px;
 }
-.finance-list > button.selected {
+.finance-list > button.selected,
+.finance-list > button.selected:hover:not(:disabled),
+.finance-list > button.selected:focus-visible {
   border-color: var(--gold);
-  background: var(--cream);
+  color: var(--text);
+  background: #fff6df;
   box-shadow: 0 0 0 2px rgb(190 132 57 / 15%);
 }
 .finance-list span {
@@ -453,6 +456,17 @@ h3 {
 }
 .finance-list small {
   color: var(--muted);
+}
+.refund-card-items {
+  max-width: 32ch;
+  overflow: hidden;
+  color: var(--gold-deep) !important;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.refund-card-amount {
+  flex: 0 0 auto;
+  justify-items: end;
 }
 .refund-lines {
   display: grid;

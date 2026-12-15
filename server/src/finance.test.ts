@@ -69,6 +69,9 @@ describe('refunds and income drawers', () => {
 
   it('creates partial refunds and never permits more than the sold quantity', () => {
     const service = new RefundService(database);
+    expect(service.findPaidOrders('ORD-000001')).toEqual([
+      expect.objectContaining({ itemNames: 'شاي' }),
+    ]);
     const first = service.create(orderId, userId, 'طلب العميل', [
       { orderItemId: itemId, quantity: 1 },
     ]);

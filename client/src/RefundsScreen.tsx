@@ -10,6 +10,7 @@ type SearchOrder = {
   refundedMinor: number;
   paidAt: number;
   cashierName: string;
+  itemNames: string;
 };
 type Refundable = {
   id: string;
@@ -172,8 +173,13 @@ export function RefundsScreen({
                     <small>
                       {order.receiptNumber} · {order.cashierName}
                     </small>
+                    {order.itemNames && (
+                      <small className="refund-card-items">
+                        ({order.itemNames})
+                      </small>
+                    )}
                   </span>
-                  <span>
+                  <span className="refund-card-amount">
                     <strong className="money-value">
                       {money(order.totalMinor - order.refundedMinor)}
                     </strong>

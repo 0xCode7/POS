@@ -197,6 +197,9 @@ test('complete admin and cashier POS workflow in real Chromium', async ({
   ).toBeVisible();
   await page.getByLabel('بحث برقم الطلب أو الإيصال').fill(orderNumber!);
   await page.locator('.finance-list > button').first().click();
+  await expect(page.locator('.finance-list > button').first()).toContainText(
+    '(شاي بالنعناع)',
+  );
   await page.getByLabel('كمية مرتجع شاي بالنعناع').fill('1');
   await page.getByLabel('سبب المرتجع').fill('طلب العميل استبدال المنتج');
   await page
