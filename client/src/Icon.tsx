@@ -5,6 +5,8 @@ type IconName =
   | 'pos'
   | 'orders'
   | 'purchases'
+  | 'refunds'
+  | 'income'
   | 'menu'
   | 'reports'
   | 'backups'
@@ -33,6 +35,18 @@ const paths: Record<IconName, ReactNode> = {
     <>
       <path d="M5 7h14l-1 14H6L5 7Z" />
       <path d="M8 7V5a4 4 0 0 1 8 0v2M8 12h8M10 16h4" />
+    </>
+  ),
+  refunds: (
+    <>
+      <path d="M20 7H8a4 4 0 0 0-4 4v1M8 3 4 7l4 4" />
+      <path d="M4 17h12a4 4 0 0 0 4-4v-1M16 21l4-4-4-4" />
+    </>
+  ),
+  income: (
+    <>
+      <path d="M3 7h18v13H3zM3 10h18M7 15h4" />
+      <path d="M8 7V4h8v3" />
     </>
   ),
   menu: (

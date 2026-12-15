@@ -9,6 +9,8 @@ import { OrdersScreen } from './OrdersScreen';
 import { BackupScreen } from './BackupScreen';
 import { PurchasesScreen } from './PurchasesScreen';
 import { Notice } from './Notice';
+import { RefundsScreen } from './RefundsScreen';
+import { IncomeScreen } from './IncomeScreen';
 type Screen = 'loading' | 'setup' | 'login' | 'app' | 'offline';
 
 function credentials(form: HTMLFormElement) {
@@ -159,7 +161,15 @@ function AuthenticatedApp({
   onSessionExpired: () => void;
 }) {
   const [view, setView] = useState<
-    'pos' | 'orders' | 'purchases' | 'reports' | 'backups' | 'menu' | 'users'
+    | 'pos'
+    | 'orders'
+    | 'refunds'
+    | 'income'
+    | 'purchases'
+    | 'reports'
+    | 'backups'
+    | 'menu'
+    | 'users'
   >('pos');
   return (
     <div className="app-shell" dir="rtl" lang="ar">
@@ -208,6 +218,26 @@ function AuthenticatedApp({
             </span>
             <span>المنيو</span>
           </button>
+          <button
+            className={view === 'refunds' ? 'nav-active' : ''}
+            onClick={() => setView('refunds')}
+          >
+            <span className="nav-icon">
+              <Icon name="refunds" />
+            </span>
+            <span>المرتجعات</span>
+          </button>
+          {user.role === 'admin' && (
+            <button
+              className={view === 'income' ? 'nav-active' : ''}
+              onClick={() => setView('income')}
+            >
+              <span className="nav-icon">
+                <Icon name="income" />
+              </span>
+              <span>الإيرادات</span>
+            </button>
+          )}
           {user.role === 'admin' && (
             <button
               className={view === 'purchases' ? 'nav-active' : ''}
@@ -271,6 +301,12 @@ function AuthenticatedApp({
           <div className="view-panel" hidden={view !== 'menu'}>
             <MenuScreen user={user} onSessionExpired={onSessionExpired} />
           </div>
+          <div className="view-panel" hidden={view !== 'refunds'}>
+            <RefundsScreen
+              role={user.role}
+              onSessionExpired={onSessionExpired}
+            />
+          </div>
           {user.role === 'admin' && (
             <>
               <div className="view-panel" hidden={view !== 'reports'}>
@@ -281,6 +317,9 @@ function AuthenticatedApp({
               </div>
               <div className="view-panel" hidden={view !== 'purchases'}>
                 <PurchasesScreen onSessionExpired={onSessionExpired} />
+              </div>
+              <div className="view-panel" hidden={view !== 'income'}>
+                <IncomeScreen onSessionExpired={onSessionExpired} />
               </div>
               <div className="view-panel" hidden={view !== 'backups'}>
                 <BackupScreen onSessionExpired={onSessionExpired} />

@@ -166,7 +166,7 @@ test('complete admin and cashier POS workflow in real Chromium', async ({
   await expect(
     page.getByRole('heading', { name: 'سجل الطلبات' }),
   ).toBeVisible();
-  await page.getByLabel('بحث برقم الطلب').fill(orderNumber!);
+  await page.getByLabel('بحث برقم الطلب', { exact: true }).fill(orderNumber!);
   const paidOrder = page.locator('.order-history-rows button').first();
   await expect(paidOrder).toContainText('مكتمل');
   await paidOrder.click();
@@ -190,6 +190,38 @@ test('complete admin and cashier POS workflow in real Chromium', async ({
     .toBe(3);
   await page.getByRole('button', { name: 'إغلاق' }).click();
 
+  await page.getByRole('button', { name: 'المرتجعات' }).click();
+  await expect(
+    page.getByRole('heading', { name: 'المرتجعات', exact: true }),
+  ).toBeVisible();
+  await page.getByLabel('بحث برقم الطلب أو الإيصال').fill(orderNumber!);
+  await page.locator('.finance-list > button').first().click();
+  await page.getByLabel('كمية مرتجع شاي بالنعناع').fill('1');
+  await page.getByLabel('سبب المرتجع').fill('طلب العميل استبدال المنتج');
+  await page.screenshot({
+    path: 'docs/screenshots/refunds-feature.png',
+    fullPage: false,
+  });
+  await page.getByRole('button', { name: 'تأكيد وصرف المرتجع' }).click();
+  await expect(page.getByText(/تم تسجيل المرتجع RET-/)).toBeVisible();
+  await expect(page.locator('.refund-history')).toContainText('الكاشير');
+
+  await page.getByRole('button', { name: 'الإيرادات' }).click();
+  await expect(
+    page.getByRole('heading', { name: 'أدراج الإيرادات' }),
+  ).toBeVisible();
+  await page.getByLabel('اسم الدرج').fill('إيرادات التوصيل');
+  await page.getByLabel('وصف الدرج').fill('إيرادات شركات التوصيل');
+  await page.getByRole('button', { name: '+ إنشاء درج' }).click();
+  await page.getByLabel('بيان الإيراد').fill('تحصيل طلبات اليوم');
+  await page.getByLabel('المبلغ (ج.م)').fill('350');
+  await page.getByRole('button', { name: 'إضافة المعاملة' }).click();
+  await expect(page.getByText('تحصيل طلبات اليوم')).toBeVisible();
+  await page.screenshot({
+    path: 'docs/screenshots/income-drawers-feature.png',
+    fullPage: false,
+  });
+
   await page.getByRole('button', { name: 'التقارير' }).click();
   await expect(
     page.getByRole('heading', { name: 'تقارير المبيعات' }),
@@ -211,7 +243,7 @@ test('complete admin and cashier POS workflow in real Chromium', async ({
   await purchaseDialog.getByLabel('الكمية').fill('1.5');
   await purchaseDialog.getByLabel('الوحدة (اختياري)').fill('كيلو');
   await purchaseDialog.getByLabel('سعر الوحدة (ج.م)').fill('32.5');
-  await purchaseDialog.getByLabel('التاريخ').fill('2026-10-25');
+  await purchaseDialog.getByLabel('التاريخ').fill('2026-12-15');
   await expect(purchaseDialog.getByText('الإجمالي المتوقع')).toBeVisible();
   await purchaseDialog.getByRole('button', { name: 'حفظ' }).click();
   await expect(page.locator('.purchases-table')).toContainText('أرز بسمتي');

@@ -289,6 +289,96 @@ export const purchases = sqliteTable(
   ],
 );
 
+export const refunds = sqliteTable(
+  'refunds',
+  {
+    id: text('id').primaryKey(),
+    refundNumber: text('refund_number').notNull(),
+    orderId: text('order_id')
+      .notNull()
+      .references(() => orders.id, { onDelete: 'restrict' }),
+    paymentId: text('payment_id')
+      .notNull()
+      .references(() => payments.id, { onDelete: 'restrict' }),
+    amountMinor: integer('amount_minor').notNull(),
+    reason: text('reason').notNull(),
+    processedByUserId: text('processed_by_user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'restrict' }),
+    createdAt: integer('created_at', { mode: 'timestamp_ms' }).notNull(),
+  },
+  (table) => [
+    uniqueIndex('refunds_number_unique').on(table.refundNumber),
+    index('refunds_order_created_idx').on(table.orderId, table.createdAt),
+    index('refunds_actor_created_idx').on(
+      table.processedByUserId,
+      table.createdAt,
+    ),
+  ],
+);
+
+export const refundItems = sqliteTable(
+  'refund_items',
+  {
+    id: text('id').primaryKey(),
+    refundId: text('refund_id')
+      .notNull()
+      .references(() => refunds.id, { onDelete: 'restrict' }),
+    orderItemId: text('order_item_id')
+      .notNull()
+      .references(() => orderItems.id, { onDelete: 'restrict' }),
+    itemNameSnapshot: text('item_name_snapshot').notNull(),
+    unitPriceMinor: integer('unit_price_minor').notNull(),
+    quantity: integer('quantity').notNull(),
+    lineTotalMinor: integer('line_total_minor').notNull(),
+  },
+  (table) => [index('refund_items_refund_idx').on(table.refundId)],
+);
+
+export const incomeDrawers = sqliteTable(
+  'income_drawers',
+  {
+    id: text('id').primaryKey(),
+    name: text('name').notNull(),
+    description: text('description'),
+    createdByUserId: text('created_by_user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'restrict' }),
+    createdAt: integer('created_at', { mode: 'timestamp_ms' }).notNull(),
+    updatedAt: integer('updated_at', { mode: 'timestamp_ms' }).notNull(),
+    archivedAt: integer('archived_at', { mode: 'timestamp_ms' }),
+  },
+  (table) => [uniqueIndex('income_drawers_name_unique').on(table.name)],
+);
+
+export const incomeTransactions = sqliteTable(
+  'income_transactions',
+  {
+    id: text('id').primaryKey(),
+    drawerId: text('drawer_id')
+      .notNull()
+      .references(() => incomeDrawers.id, { onDelete: 'restrict' }),
+    title: text('title').notNull(),
+    amountMinor: integer('amount_minor').notNull(),
+    transactionDate: text('transaction_date').notNull(),
+    notes: text('notes'),
+    createdByUserId: text('created_by_user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'restrict' }),
+    createdAt: integer('created_at', { mode: 'timestamp_ms' }).notNull(),
+    deletedAt: integer('deleted_at', { mode: 'timestamp_ms' }),
+    deletedByUserId: text('deleted_by_user_id').references(() => users.id, {
+      onDelete: 'restrict',
+    }),
+  },
+  (table) => [
+    index('income_transactions_drawer_date_idx').on(
+      table.drawerId,
+      table.transactionDate,
+    ),
+  ],
+);
+
 export type UserRole = 'admin' | 'cashier';
 export type User = typeof users.$inferSelect;
 export type MenuCategory = typeof menuCategories.$inferSelect;

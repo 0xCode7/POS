@@ -1,0 +1,45 @@
+name: Publish v0.3.0 Windows release
+
+on:
+  push:
+    tags:
+      - v0.3.0
+
+permissions:
+  contents: write
+
+jobs:
+  build-test-publish:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.13.0
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npx playwright install chromium
+      - run: npm run test:e2e
+      - name: Build Windows installer and portable package
+        shell: powershell
+        run: .\scripts\windows\Build-ElectronRelease.ps1
+      - name: Verify release checksums
+        shell: powershell
+        run: |
+          cd release\windows
+          foreach ($line in Get-Content SHA256SUMS.txt) {
+            if ($line -notmatch '^([a-f0-9]{64}) \*(.+)$') { throw "Invalid checksum line" }
+            if ((Get-FileHash $Matches[2] -Algorithm SHA256).Hash.ToLowerInvariant() -ne $Matches[1]) { throw "Checksum mismatch" }
+          }
+      - name: Publish GitHub prerelease
+        uses: softprops/action-gh-release@da05d552573ad5aba039eaac05058a918a7bf631
+        with:
+          name: مطعم أفندينا v0.3.0 — المرتجعات والإيرادات
+          body_path: docs/releases/v0.3.0-refunds-income.md
+          prerelease: true
+          files: |
+            release/windows/RestaurantPOS-Setup.exe
+            release/windows/RestaurantPOS-Portable.zip
+            release/windows/SHA256SUMS.txt

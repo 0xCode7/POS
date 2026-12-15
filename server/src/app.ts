@@ -17,6 +17,8 @@ import { createPaymentRouter } from './payments/routes.js';
 import { createReportRouter } from './reports/routes.js';
 import { createPurchaseRouter } from './purchases/routes.js';
 import { PurchaseError } from './purchases/service.js';
+import { createFinanceRouter } from './finance/routes.js';
+import { FinanceError } from './finance/service.js';
 import { BackupService } from './maintenance/backup.js';
 import { createMaintenanceRouter } from './maintenance/routes.js';
 import type { LocalLogger } from './maintenance/logger.js';
@@ -196,6 +198,14 @@ export function createApp(options: AppOptions = {}) {
   );
   app.use(
     '/api',
+    createFinanceRouter(database, {
+      authenticate: authenticate(auth),
+      requireAdmin,
+      csrf: csrfProtection,
+    }),
+  );
+  app.use(
+    '/api',
     createMaintenanceRouter(backups, {
       authenticate: authenticate(auth),
       requireAdmin,
@@ -240,7 +250,8 @@ export function createApp(options: AppOptions = {}) {
       if (
         error instanceof MenuError ||
         error instanceof OrderError ||
-        error instanceof PurchaseError
+        error instanceof PurchaseError ||
+        error instanceof FinanceError
       ) {
         response.status(error.status).json({
           error: {

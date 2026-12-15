@@ -426,7 +426,7 @@ describe('admin purchases management', () => {
       database.sqlite
         .prepare('SELECT COUNT(*) AS count FROM __drizzle_migrations')
         .get(),
-    ).toEqual({ count: 6 });
+    ).toEqual({ count: 7 });
     expect(
       database.sqlite
         .prepare('SELECT username FROM users WHERE username = ?')
@@ -459,7 +459,7 @@ describe('admin purchases management', () => {
       database.sqlite
         .prepare('SELECT COUNT(*) AS count FROM __drizzle_migrations')
         .get(),
-    ).toEqual({ count: 6 });
+    ).toEqual({ count: 7 });
   });
 
   function app() {
